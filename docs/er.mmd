@@ -1,0 +1,18 @@
+erDiagram
+ roller ||--o{ kullanicilar : tanimlar
+ personeller ||--o| kullanicilar : kullanir
+ personeller ||--o{ olay_gorevleri : atanir
+ olay_yerleri ||--o{ olay_gorevleri : kapsar
+ olay_yerleri ||--o{ deliller : icerir
+ delil_turleri ||--o{ deliller : siniflar
+ personeller ||--o{ deliller : toplar
+ personeller ||--o{ deliller : sorumludur
+ deliller ||--o{ incelemeler : incelenir
+ inceleme_turleri ||--o{ incelemeler : siniflar
+ personeller ||--o{ incelemeler : yapar
+ deliller ||--o{ delil_transferleri : devredilir
+ personeller ||--o{ delil_transferleri : gonderir
+ personeller ||--o{ delil_transferleri : alir
+ deliller |o--o| teslim_zinciri : ilk_toplama
+ delil_transferleri |o--o| teslim_zinciri : devir
+

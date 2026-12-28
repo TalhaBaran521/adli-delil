@@ -1,0 +1,5 @@
+\set ON_ERROR_STOP on
+CREATE ROLE adli_app NOLOGIN;
+CREATE DATABASE adli_delil;
+REVOKE ALL ON DATABASE adli_delil FROM PUBLIC;
+GRANT CONNECT ON DATABASE adli_delil TO adli_app;

@@ -1,0 +1,12 @@
+.root { -fx-font-family: 'Segoe UI'; -fx-font-size: 13px; -fx-background-color: #f2f6f7; }
+.card { -fx-padding: 28; -fx-background-radius: 12; -fx-background-color: white; }
+.heading { -fx-font-size: 27px; -fx-font-weight: bold; -fx-text-fill: #14394a; }
+.button { -fx-background-color: #17635e; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 7 13; -fx-cursor: hand; }
+.button:hover { -fx-background-color: #134e50; }
+.nav { -fx-padding: 18 12; -fx-background-color: #173747; }
+.nav .button { -fx-alignment: center-left; -fx-background-color: transparent; }
+.nav .button:hover { -fx-background-color: #28505b; }
+.nav .label { -fx-text-fill: white; -fx-padding: 5 8; }
+.error { -fx-text-fill: #a23535; }
+.table-view { -fx-background-color: white; }
+

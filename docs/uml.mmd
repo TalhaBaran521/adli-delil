@@ -1,0 +1,29 @@
+classDiagram
+ Main --> Database : baglanir
+ Main --> Workspace : acar
+ Workspace --> Editors
+ Editors --> Form
+ Workspace --> EvidenceService
+ Editors --> EvidenceService
+ EvidenceService --> JdbcRepository
+ EvidenceService --> Session
+ EvidenceService --> Page
+ EvidenceService --> Report
+ JdbcRepository --> Rows
+ Workspace --> Messages
+ class EvidenceService {
+   +list(Page) Rows
+   +report(Report, args) Rows
+   +catalog()
+   +person()
+   +account()
+   +assign()
+   +evidence()
+   +review()
+   +transfer()
+ }
+ class JdbcRepository {
+   +read(sql, args) Rows
+   +execute(sql, args)
+ }
+

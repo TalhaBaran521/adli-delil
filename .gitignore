@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+.env
+application.properties
+.local/
+*.log
+
+/*.zip
+/*.exe
+/installer/personeller.sql
