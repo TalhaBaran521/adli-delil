@@ -15,15 +15,6 @@ LANGUAGE sql IMMUTABLE STRICT SET search_path=pg_catalog AS $$
  SELECT lower(translate(trim(regexp_replace(normalize(deger), '[[:space:]]+', ' ', 'g')),
               'IİÇĞÖŞÜ','ıiçğöşü') COLLATE "C")
 $$;
-CREATE OR REPLACE FUNCTION adli.personel_hesabi(isim text, sicil_no text) RETURNS SETOF name
-LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,adli,pg_temp AS $$
- SELECT k.hesap FROM personeller p JOIN kullanicilar k ON k.personel=p.id
- WHERE p.aktif AND k.aktif AND k.rol='Adli Personel'
- AND ad_anahtari(p.ad)=ad_anahtari(isim) AND (sicil_no IS NULL OR p.sicil=sicil_no)
- LIMIT 2
-$$;
-REVOKE ALL ON FUNCTION adli.personel_hesabi(text,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION adli.personel_hesabi(text,text) TO adli_giris;
 -- Sicil benzersizdir. Bir ad soyad bir sicille çakışırsa sicil önceliklidir.
 CREATE OR REPLACE FUNCTION adli.personel_hesabi(kimlik text) RETURNS SETOF name
 LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,adli,pg_temp AS $$

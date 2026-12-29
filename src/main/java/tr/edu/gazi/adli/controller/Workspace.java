@@ -6,7 +6,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.*;
 import javafx.collections.transformation.*;
 import javafx.geometry.Insets;
-import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.Window;
@@ -90,7 +89,10 @@ public final class Workspace extends BorderPane {
     private void show(Rows rows){
         labels=rows.columns();table.getColumns().clear();
         for(int i=0;i<labels.size();i++){
-            final int idx=i;var column=new TableColumn<List<String>,String>(heading(labels.get(i)));column.setPrefWidth(126);
+            final int idx=i;
+            String label=labels.get(i);
+            var column=new TableColumn<List<String>,String>(heading(label));
+            column.setPrefWidth(label.equals("zaman") || label.equals("toplama") ? 220 : 126);
             column.setCellValueFactory(c->new SimpleStringProperty(c.getValue().get(idx)));
             column.setCellFactory(col -> new TableCell<>() {
                 private final Tooltip fullText = new Tooltip();
@@ -124,13 +126,29 @@ public final class Workspace extends BorderPane {
     private void reportControls(Report report,FlowPane params) throws Exception {
         params.getChildren().clear();show(new Rows(List.of(),List.of()));
         Page source=switch(report){case OLAY->Page.OLAY;case ZIMMET->Page.PERSONEL;case GECMIS->Page.DELIL;default->null;};
-        var pick=new ComboBox<Form.Choice>();var start=new DatePicker(LocalDate.now().minusMonths(1));var end=new DatePicker(LocalDate.now());
-        if(source!=null){pick.getItems().addAll(Form.choices(service.list(source),source==Page.DELIL?"kod":"ad"));pick.setPromptText(source.title);params.getChildren().add(pick);}
-        if(report==Report.TARIH)params.getChildren().addAll(new Label("Başlangıç"),start,new Label("Bitiş"),end);
-        params.getChildren().add(button("Raporu getir",()->{
-            if(source!=null){if(pick.getValue()==null)throw new IllegalArgumentException("Rapor için kayıt seçin.");show(service.report(report,pick.getValue().id()));}
-            else if(report==Report.TARIH){if(start.getValue()==null||end.getValue()==null||end.getValue().isBefore(start.getValue()))throw new IllegalArgumentException("Geçerli bir tarih aralığı seçin.");show(service.report(report,start.getValue(),end.getValue()));}
-            else show(service.report(report));
-        }));
+        Form.RunnableChecked run;
+        if (source != null) {
+            var pick = new ComboBox<Form.Choice>();
+            pick.getItems().addAll(Form.choices(service.list(source), source == Page.DELIL ? "kod" : "ad"));
+            pick.setPromptText(source.title);
+            params.getChildren().add(pick);
+            run = () -> {
+                if (pick.getValue() == null) throw new IllegalArgumentException("Rapor için kayıt seçin.");
+                show(service.report(report, pick.getValue().id()));
+            };
+        } else if (report == Report.TARIH) {
+            var start = new DatePicker(LocalDate.now().minusMonths(1));
+            var end = new DatePicker(LocalDate.now());
+            params.getChildren().addAll(new Label("Başlangıç"), start, new Label("Bitiş"), end);
+            run = () -> {
+                if (start.getValue() == null || end.getValue() == null || end.getValue().isBefore(start.getValue())) {
+                    throw new IllegalArgumentException("Geçerli bir tarih aralığı seçin.");
+                }
+                show(service.report(report, start.getValue(), end.getValue()));
+            };
+        } else {
+            run = () -> show(service.report(report));
+        }
+        params.getChildren().add(button("Raporu getir", run));
     }
 }
